@@ -1,0 +1,52 @@
+# DevBridge Studios — Neo4j 5 Enterprise con RBAC (licencia de evaluación académica)
+# Arranque:
+#   docker compose --env-file backend/.env up -d
+# Inicialización de esquema y roles:
+#   npm run db:setup
+
+services:
+  neo4j:
+    image: neo4j:5-enterprise
+    container_name: devbridge-neo4j
+    restart: unless-stopped
+    ports:
+      # Escucha en 0.0.0.0 para aceptar conexiones remotas (VPN, túnel o red local)
+      - "0.0.0.0:7474:7474"
+      - "0.0.0.0:7687:7687"
+    environment:
+      # Licencia Enterprise en modo evaluación educativa
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"
+      # Usuario administrador inicial desde .env (nunca fijar contraseñas reales aquí)
+      NEO4J_AUTH: "${NEO4J_ADMIN_USER:-neo4j}/${NEO4J_ADMIN_PASSWORD:-CambiaEstaClave123}"
+      # Plugin APOC para utilidades de grafo y exportación
+      NEO4J_PLUGINS: '["apoc"]'
+      # Escucha en todas las interfaces dentro del contenedor para acceso remoto
+      NEO4J_server_default__listen__address: "0.0.0.0"
+      NEO4J_server_bolt_listen__address: "0.0.0.0:7687"
+      NEO4J_server_http_listen__address: "0.0.0.0:7474"
+      # Memoria modesta adecuada para laptop/servidor escolar
+      NEO4J_server_memory_heap_initial__size: "256m"
+      NEO4J_server_memory_heap_max__size: "512m"
+      NEO4J_server_memory_pagecache_size: "256m"
+      # --- TLS opcional para Bolt remoto directo (sin túnel SSH/Cloudflare) ---
+      # Descomenta las líneas siguientes y monta tus certificados en ./deploy/certs:/ssl:ro
+      # NEO4J_server_bolt_tls__level: "REQUIRED"
+      # NEO4J_dbms_ssl_policy_bolt_enabled: "true"
+      # NEO4J_dbms_ssl_policy_bolt_base__directory: "/ssl/bolt"
+      # NEO4J_dbms_ssl_policy_bolt_private__key: "private.key"
+      # NEO4J_dbms_ssl_policy_bolt_public__certificate: "public.crt"
+      # NEO4J_dbms_ssl_policy_bolt_client__auth: "NONE"
+    volumes:
+      - neo4j_data:/data
+      - ./backups/neo4j:/backups
+      # - ./deploy/certs:/ssl:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  neo4j_data:
+    name: devbridge_neo4j_data

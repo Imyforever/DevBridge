@@ -1,0 +1,35 @@
+/* Estilos de SpotlightCard sincronizados con tokens CSS de DevBridge (hoja de papel con halo verde suave) */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.25rem;
+  border-radius: var(--radius-panel);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-paper);
+  transition: border-color var(--transition-fast);
+}
+
+.spotlight-card:hover {
+  border-color: var(--primary);
+}
+
+.spotlight-card__light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.spotlight-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}

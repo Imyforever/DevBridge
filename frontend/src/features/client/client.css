@@ -1,0 +1,9 @@
+/* Estilos del panel de clientes (/client) y asistente de nueva solicitud */
+.request-summary {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-control);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}

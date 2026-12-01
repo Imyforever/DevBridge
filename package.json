@@ -1,0 +1,25 @@
+{
+  "name": "devbridge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DevBridge: plataforma de agencia de software (drop-servicing) sobre PostgreSQL + Neo4j Enterprise",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "db:setup": "npm run db:setup -w backend",
+    "seed": "npm run seed -w backend",
+    "check": "npm run check -w backend",
+    "backup": "npm run backup -w backend",
+    "restore": "npm run restore -w backend --",
+    "demo:concurrencia": "npm run demo:concurrencia -w backend",
+    "verify": "npm test -w backend && npm run build -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

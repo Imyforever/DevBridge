@@ -1,0 +1,113 @@
+/* Estilos de autenticación: tapete de corte con regla, hoja de papel sin rotación y medidor de contraseña */
+.auth-mat {
+  position: relative;
+  max-width: 680px;
+  margin: 1rem auto;
+  background-color: var(--mat-green);
+  background-image:
+    linear-gradient(to right, var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: 20px;
+  padding: 2.5rem 2rem 2.15rem 2.5rem;
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.auth-mat .mat-ruler-top {
+  position: absolute;
+  top: 6px;
+  left: 36px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.68);
+  pointer-events: none;
+  user-select: none;
+}
+
+.auth-mat .mat-ruler-left {
+  position: absolute;
+  top: 34px;
+  bottom: 20px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.68);
+  pointer-events: none;
+  user-select: none;
+}
+
+.auth-box {
+  max-width: 540px;
+  margin: 2rem auto;
+}
+
+/* Hoja de papel sobre el tapete de corte (sin girar el formulario) */
+.auth-sheet {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  max-width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: 1.85rem;
+  transform: none;
+  box-shadow: 0 16px 34px rgba(24, 34, 43, 0.32), 0 2px 6px rgba(24, 34, 43, 0.18);
+}
+
+.auth-sheet h1 {
+  font-size: var(--fs-25);
+  line-height: 1.22;
+  margin-bottom: 0.45rem;
+}
+
+.auth-tape {
+  display: inline-block;
+  background: rgba(244, 185, 66, 0.32);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-14);
+  font-weight: 700;
+  padding: 0.18rem 0.65rem;
+  border-radius: 3px;
+  margin-bottom: 0.65rem;
+}
+
+.strength {
+  height: 6px;
+  background: var(--line);
+  border-radius: var(--radius-pill);
+  margin-top: 0.45rem;
+  overflow: hidden;
+}
+
+.strength div {
+  height: 100%;
+  transition: width var(--transition-fast);
+}
+
+.strength .ok { background: var(--ok); }
+.strength .bad { background: var(--danger); }
+
+.demo-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 767px) {
+  .auth-mat { padding: 1.25rem 1rem; }
+  .auth-mat .mat-ruler-top, .auth-mat .mat-ruler-left { display: none; }
+  .auth-sheet { padding: 1.35rem; }
+}

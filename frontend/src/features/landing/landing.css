@@ -1,0 +1,99 @@
+/* Estilos de la sección Landing: tapete de corte verde, hoja de papel, nota adhesiva y cotizador */
+.cutting-mat {
+  position: relative; width: 100%; background-color: var(--mat-green);
+  background-image:
+    linear-gradient(to right, var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px; border-radius: 20px; padding: 2.6rem 2rem 2.25rem 2.6rem;
+  box-shadow: var(--shadow-float); overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Reglas superior e izquierda del tapete de corte */
+.mat-ruler-top {
+  position: absolute; top: 6px; left: 36px; right: 20px; display: flex; justify-content: space-between;
+  font-family: var(--font-display); font-size: 11px; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.68); pointer-events: none; user-select: none;
+}
+
+.mat-ruler-left {
+  position: absolute; top: 34px; bottom: 20px; left: 8px; display: flex; flex-direction: column;
+  justify-content: space-between; font-family: var(--font-display); font-size: 11px;
+  font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.68); pointer-events: none; user-select: none;
+}
+
+.mat-workspace {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.75rem; align-items: center;
+  position: relative; z-index: 1;
+}
+
+/* Hoja de papel sobre el tapete de corte */
+.paper-sheet {
+  background: var(--surface); color: var(--ink); border-radius: 10px; padding: 2rem 1.85rem;
+  transform: rotate(-1.5deg); box-shadow: 0 16px 34px rgba(24, 34, 43, 0.34), 0 2px 6px rgba(24, 34, 43, 0.2);
+  border: 1px solid var(--line);
+}
+.paper-sheet h1 { color: var(--ink); font-size: var(--fs-39); line-height: 1.12; margin-bottom: 1rem; }
+.paper-sheet p { color: var(--muted); font-size: var(--fs-20); margin-bottom: 1.4rem; }
+
+.paper-tape {
+  display: inline-block; background: rgba(244, 185, 66, 0.32); color: var(--ink);
+  font-family: var(--font-display); font-size: var(--fs-14); font-weight: 700;
+  padding: 0.2rem 0.7rem; border-radius: 3px; margin-bottom: 0.75rem;
+}
+.paper-sheet .paper-tape { color: var(--ink); }
+
+/* Columna derecha: nota adhesiva ámbar y hoja de papel con cifras */
+.desk-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.sticky-note {
+  background: var(--gold); color: var(--gold-ink); padding: 1.25rem 1.4rem; border-radius: 6px;
+  transform: rotate(3deg); box-shadow: 0 12px 24px rgba(24, 34, 43, 0.3);
+}
+.sticky-note-title { font-family: var(--font-hand); font-size: 1.75rem; font-weight: 700; margin: 0 0 0.35rem; color: var(--gold-ink); }
+.sticky-list { list-style: none; padding: 0; margin: 0; font-family: var(--font-hand); font-size: 1.4rem; line-height: 1.35; }
+.sticky-done { text-decoration: line-through; text-decoration-thickness: 2px; opacity: 0.78; }
+.sticky-ready { font-weight: 700; margin-top: 0.25rem; }
+
+/* Ficha de papel blanca con cifras reales en vivo */
+.stats-sheet {
+  background: var(--surface); color: var(--ink); border-radius: 10px; padding: 1.25rem;
+  box-shadow: 0 12px 24px rgba(24, 34, 43, 0.28); border: 1px solid var(--line);
+}
+.stats-sheet-head { font-family: var(--font-display); font-size: var(--fs-14); font-weight: 700; color: var(--primary); margin-bottom: 0.65rem; }
+.stats-sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+.stats-sheet-box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0.55rem 0.7rem; }
+.stats-sheet-box .muted { color: var(--muted); }
+.stats-sheet-num { font-family: var(--font-display); font-size: var(--fs-25); font-weight: 800; line-height: 1.1; color: var(--ink); }
+
+/* Secciones sobre papel con regla sutil */
+.ruler-section { position: relative; padding-top: 1.25rem; border-top: 2px dashed var(--line); }
+.how-steps-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; }
+
+.how-step-num {
+  width: 32px; height: 32px; border-radius: var(--radius-control); background: var(--primary-soft);
+  color: var(--primary); font-family: var(--font-display); font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.quote-result-box {
+  background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-panel);
+  padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.65rem;
+}
+
+.quote-price {
+  display: inline-block; align-self: flex-start; background: var(--gold); color: var(--gold-ink);
+  padding: 0.2rem 0.65rem; border-radius: var(--radius-control); font-family: var(--font-display);
+  font-size: var(--fs-31); font-weight: 800; line-height: 1.15;
+}
+
+@media (max-width: 960px) {
+  .mat-workspace { grid-template-columns: 1fr; }
+  .how-steps-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .cutting-mat { padding: 1.5rem 1rem; }
+  .mat-ruler-top, .mat-ruler-left { display: none; }
+  .paper-sheet, .sticky-note { transform: none; }
+  .paper-sheet h1 { font-size: var(--fs-31); }
+}

@@ -1,0 +1,120 @@
+/* Tokens de diseño: DevBridge Studios (mesa de trabajo: tapete petróleo, hoja de papel y marcatexto ámbar) */
+:root {
+  /* Paleta única de mesa de trabajo (modo claro) */
+  --ink: #18222B;
+  --paper: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-alt: #EEEBE4;
+  --line: #DCD8CF;
+  --muted: #55606A;
+
+  /* Tapete de corte petróleo como color principal */
+  --mat-green: #0F5E63;
+  --mat-green-hover: #0B4A4E;
+  --mat-soft: #E1EEEE;
+  --mat-grid: rgba(24, 34, 43, 0.14);
+  --paper-grid: rgba(24, 34, 43, 0.045);
+
+  /* Ámbar exclusivamente como marcatexto (titulares), nota adhesiva y cifras de dinero */
+  --gold: #F4B942;
+  --gold-soft: #FDF3DC;
+  --gold-ink: #18222B;
+
+  /* Estados semánticos */
+  --ok: #2E8B57;
+  --ok-soft: #E5F3EA;
+  --danger: #C8423B;
+  --danger-soft: #FBE9E7;
+  --warn: #B7791F;
+  --warn-soft: #FCF1DC;
+
+  /* Alias semánticos */
+  --bg: var(--paper);
+  --text: var(--ink);
+  --border: var(--line);
+  --primary: var(--mat-green);
+  --primary-hover: var(--mat-green-hover);
+  --primary-soft: var(--mat-soft);
+  --success: var(--ok);
+  --success-soft: var(--ok-soft);
+
+  /* Tipografía: Bricolage (títulos y cifras), Atkinson (cuerpo) y Caveat (notas) */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-25: 1.5625rem;
+  --fs-31: 1.9375rem;
+  --fs-39: 2.4375rem;
+  --fs-49: 3.0625rem;
+
+  /* Radios y sombras suaves tipo hoja de papel */
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+  --shadow-paper: 0 4px 14px rgba(24, 34, 43, 0.06), 0 1px 2px rgba(24, 34, 43, 0.04);
+  --shadow-float: 0 12px 32px rgba(24, 34, 43, 0.16), 0 2px 6px rgba(24, 34, 43, 0.08);
+  --transition-fast: 160ms ease;
+}
+
+/* Tema oscuro automático en tonos petróleo (inactivo mientras data-theme="light") */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #EDF1F3;
+    --paper: #0F171E;
+    --surface: #16212B;
+    --surface-alt: #1E2C38;
+    --line: #2B3C4B;
+    --muted: #AEBAC4;
+    --mat-grid: rgba(24, 34, 43, 0.18);
+    --paper-grid: rgba(237, 241, 243, 0.045);
+    --mat-green: #0F5E63;
+    --mat-green-hover: #0B4A4E;
+    --mat-soft: #18383D;
+    --primary: #298E94;
+    --primary-hover: #207479;
+    --primary-soft: #18383D;
+    --gold: #F4B942;
+    --gold-soft: #332A18;
+    --gold-ink: #18222B;
+    --ok: #3CA36B;
+    --ok-soft: #163325;
+    --danger: #E05E57;
+    --danger-soft: #381C1C;
+    --warn: #D99B38;
+    --warn-soft: #332715;
+    --shadow-paper: 0 6px 18px rgba(10, 16, 22, 0.34);
+    --shadow-float: 0 16px 36px rgba(10, 16, 22, 0.50), 0 2px 8px rgba(10, 16, 22, 0.28);
+  }
+}
+
+/* Tema oscuro explícito en tonos petróleo */
+:root[data-theme="dark"] {
+  --ink: #EDF1F3;
+  --paper: #0F171E;
+  --surface: #16212B;
+  --surface-alt: #1E2C38;
+  --line: #2B3C4B;
+  --muted: #AEBAC4;
+  --mat-grid: rgba(24, 34, 43, 0.18);
+  --paper-grid: rgba(237, 241, 243, 0.045);
+  --mat-green: #0F5E63;
+  --mat-green-hover: #0B4A4E;
+  --mat-soft: #18383D;
+  --primary: #298E94;
+  --primary-hover: #207479;
+  --primary-soft: #18383D;
+  --gold: #F4B942;
+  --gold-soft: #332A18;
+  --gold-ink: #18222B;
+  --ok: #3CA36B;
+  --ok-soft: #163325;
+  --danger: #E05E57;
+  --danger-soft: #381C1C;
+  --warn: #D99B38;
+  --warn-soft: #332715;
+  --shadow-paper: 0 6px 18px rgba(10, 16, 22, 0.34);
+  --shadow-float: 0 16px 36px rgba(10, 16, 22, 0.50), 0 2px 8px rgba(10, 16, 22, 0.28);
+}
